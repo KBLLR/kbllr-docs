@@ -1,0 +1,21 @@
+/* Core-X docs theme overrides */
+:root {
+  --sl-color-accent-low: #1a1a2e;
+  --sl-color-accent: #6c63ff;
+  --sl-color-accent-high: #a29bfe;
+  --sl-font-system-mono: "Berkeley Mono", "JetBrains Mono", ui-monospace,
+    monospace;
+}
+
+/* Generated page badge */
+.generated-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.15em 0.5em;
+  border-radius: 4px;
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+  border: 1px solid var(--sl-color-accent);
+  margin-left: 0.5em;
+  vertical-align: middle;
+}

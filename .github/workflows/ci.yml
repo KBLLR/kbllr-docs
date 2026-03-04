@@ -1,0 +1,50 @@
+# CI guard for kbllr-docs
+# Runs on every PR: docgen → drift check → build
+name: Docs CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout docs repo
+        uses: actions/checkout@v4
+
+      - name: Checkout Core-X (for docgen sources)
+        uses: actions/checkout@v4
+        with:
+          repository: KBLLR/core-x
+          path: _corex
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Run docgen
+        run: npm run docgen
+        env:
+          COREX_ROOT: ${{ github.workspace }}/_corex
+
+      - name: Check for uncommitted generated changes
+        run: |
+          git diff --exit-code src/content/docs/ || {
+            echo "::error::Generated docs are out of date. Run 'npm run docgen' and commit the results."
+            exit 1
+          }
+
+      - name: Type check
+        run: npm run check
+
+      - name: Build
+        run: npm run build

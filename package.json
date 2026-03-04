@@ -1,0 +1,23 @@
+{
+  "name": "kbllr-docs",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "docgen": "node scripts/docgen.mjs",
+    "check": "astro check",
+    "verify:generated": "node scripts/docgen.mjs && git diff --exit-code src/content/docs/",
+    "ci": "npm run docgen && npm run check && npm run build"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.32.0",
+    "astro": "^5.0.0",
+    "sharp": "^0.33.0"
+  },
+  "devDependencies": {
+    "yaml": "^2.6.0"
+  }
+}
