@@ -19,3 +19,4 @@ Thumbs.db
 
 # Core-X checkout (CI only)
 _corex/
+.vercel

@@ -37,6 +37,7 @@ export default defineConfig({
           label: "Guides",
           items: [
             { label: "Unified UI", slug: "ui" },
+            { label: "Figma for Dummies", slug: "figma" },
             { label: "CLI Usage", slug: "cli" },
             { label: "Common Workflows", slug: "workflows" },
             { label: "Data & Pipelines", slug: "data-pipelines" },
