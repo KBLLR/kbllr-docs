@@ -8,6 +8,9 @@ on:
   push:
     branches: [main]
 
+env:
+  HAS_COREX_TOKEN: ${{ secrets.GH_PAT != '' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,7 +22,7 @@ jobs:
       # When the secret isn't set, CI skips docgen and just builds
       # whatever is already committed.
       - name: Checkout Core-X (for docgen sources)
-        if: ${{ secrets.GH_PAT != '' }}
+        if: env.HAS_COREX_TOKEN == 'true'
         uses: actions/checkout@v4
         with:
           repository: KBLLR/core-x
@@ -36,13 +39,13 @@ jobs:
         run: npm ci
 
       - name: Run docgen
-        if: ${{ secrets.GH_PAT != '' }}
+        if: env.HAS_COREX_TOKEN == 'true'
         run: npm run docgen
         env:
           COREX_ROOT: ${{ github.workspace }}/_corex
 
       - name: Check for uncommitted generated changes
-        if: ${{ secrets.GH_PAT != '' }}
+        if: env.HAS_COREX_TOKEN == 'true'
         run: |
           git diff --exit-code src/content/docs/ || {
             echo "::error::Generated docs are out of date. Run 'npm run docgen' and commit the results."
