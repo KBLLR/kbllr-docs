@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="8" fill="#6c63ff"/>
-  <text x="20" y="27" text-anchor="middle" font-family="system-ui" font-weight="700" font-size="18" fill="white">CX</text>
+  <rect width="40" height="40" rx="8" fill="#2a2725" stroke="#3d3a36" stroke-width="1"/>
+  <text x="20" y="27" text-anchor="middle" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="600" font-size="16" fill="#e8e8e5" letter-spacing="0.5">CX</text>
 </svg>

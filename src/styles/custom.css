@@ -130,6 +130,13 @@ body::after {
     radial-gradient(circle at 85% 5%, rgba(138, 116, 32, 0.03) 0, transparent 30%);
 }
 
+/* ── Site title — warm neutral instead of accent blue ──────────── */
+.site-title span {
+  color: var(--sl-color-white) !important;
+  font-family: "Space Grotesk", system-ui, sans-serif !important;
+  font-weight: 600 !important;
+}
+
 /* ── Navigation — frosted glass (Core-X + Museum) ──────────────── */
 header.header,
 nav.sidebar {
@@ -146,6 +153,13 @@ header.header {
 nav.sidebar {
   background: color-mix(in srgb, var(--sl-color-bg-sidebar) 92%, transparent) !important;
   border-right: 1px solid var(--sl-color-hairline);
+}
+
+/* Fix sidebar-pane height (inset-block alone doesn't resolve on some engines) */
+@media (min-width: 50rem) {
+  .sidebar-pane {
+    height: calc(100vh - var(--sl-nav-height)) !important;
+  }
 }
 
 /* Sidebar group headings */
