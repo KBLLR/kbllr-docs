@@ -14,7 +14,7 @@ These Core-X files drive the docs site. When they change, docs must regenerate.
 | `core-x/config/ecosystem.config.yaml` | **services.mdx** — tier definitions, memory profiles |
 | `core-x/schemas/*.json` | **truth-check.mdx** — schema count |
 | `core-x/ui/src/modes/*.tsx` | **truth-check.mdx** — mode count |
-| `core-x/config/mcp-servers.json` | Future: MCP reference page |
+| `core-x/config/mcp-servers.json` | **mcp-servers.md**, **spacebot.md** — MCP tool registry |
 | `AGENTS.md` | Future: agent navigation page |
 
 ## Change Rules

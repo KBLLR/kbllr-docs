@@ -280,6 +280,24 @@ python core-x/scripts/run_event_bus.py --host 127.0.0.1 --port 8085
     content: () => sectionBody(/^Data \+ Pipelines/),
   },
   {
+    slug: "spacebot",
+    title: "Spacebot Orchestrator",
+    description: "Spacebot as MCP client, Studio and Stories surfaces",
+    content: () => sectionBody(/^Spacebot/),
+  },
+  {
+    slug: "mcp-servers",
+    title: "MCP Servers",
+    description: "Narrative MCP and Stories MCP server reference",
+    content: () => sectionBody(/^MCP Servers$/),
+  },
+  {
+    slug: "media-stack",
+    title: "Media Stack",
+    description: "Shared media runtime, video presets, and pipeline split",
+    content: () => sectionBody(/^Media Stack$/),
+  },
+  {
     slug: "museum",
     title: "Museum",
     description: "Activate and use the kbllr-museum exhibit gallery",

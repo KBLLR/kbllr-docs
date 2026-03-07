@@ -28,6 +28,9 @@ export default defineConfig({
             { label: "System Architecture", slug: "architecture" },
             { label: "Services & Ports", slug: "services" },
             { label: "Protocols", slug: "protocols" },
+            { label: "Spacebot Orchestrator", slug: "spacebot" },
+            { label: "MCP Servers", slug: "mcp-servers" },
+            { label: "Media Stack", slug: "media-stack" },
           ],
         },
         {

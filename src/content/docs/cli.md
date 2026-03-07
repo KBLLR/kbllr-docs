@@ -49,6 +49,13 @@ corex models list
 ```
 
 Requires gateway (:8090), mlx-audio (:8093 for Whisper STT), and mlx-vision (:8094 for Qwen) to be running.
+Sensitive mode defaults to `model-zoo/models/embeddings/cgrkzexw-599808` for checkpoint assets.
+
+### Model Path Policy
+
+- Runtime code must resolve local models from `model-zoo/models/` only.
+- `mlx-models/` is deprecated and removed from active runtime defaults.
+- Current sensitive embedding model location: `model-zoo/models/embeddings/cgrkzexw-599808`.
 
 ### corex-disk-study (Disk Usage + Cleanup)
 

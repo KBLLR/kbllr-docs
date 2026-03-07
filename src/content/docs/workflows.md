@@ -8,7 +8,15 @@ description: "Everyday tasks with Core-X"
 1. Start services: `./launch-core-x.sh`
 2. Open `http://localhost:5200`
 3. Select "Chat" from the launcher app grid (or nav rail)
-4. Messages route through gateway (`:8090`) → mlx-llm (`:8091`) via OpenResponses
+4. Launcher activates Chat profile (`/api/apps/activate`): ensures required services, unloads irrelevant lanes, prepares text lane
+5. Messages route through gateway (`:8090`) → mlx-llm (`:8091`) via OpenResponses
+
+### Disk Study via Launcher
+
+1. Open launcher app grid
+2. Select `Disk Study` (`core-x-disk study`)
+3. Run study/plan/dry-run workflows inside Disk mode
+4. No MLX service startup is required for this mode (local filesystem workflow)
 
 ### RAG Search via CLI
 

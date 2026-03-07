@@ -4,13 +4,29 @@ description: "How the pieces fit together"
 ---
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    UNIFIED UI (:5200)                        │
-│      React + Three.js + Vite  (see core-x/ui/package.json)   │
-│    14 adaptive modes (chat, canvas, voice, image, ...)      │
-└────────────┬────────────────────────┬───────────────────────┘
-             │  HTTP/WS               │  SSE
-             ▼                        ▼
+┌──────────────────────────────────────────────────────────────┐
+│                   SPACEBOT (Orchestrator)                      │
+│   Rust backend  │  MCP client  │  Studio + Stories UI (React)  │
+└────────┬──────────────────┬──────────────────┬───────────────┘
+         │ MCP stdio        │ MCP stdio        │ HTTP
+         ▼                  ▼                  ▼
+┌─────────────────┐ ┌─────────────────┐ ┌──────────────────────┐
+│  NARRATIVE MCP  │ │  STORIES MCP    │ │  CORE-X UNIFIED UI   │
+│  screenplay     │ │  voice-blog /   │ │  (:5200) React+Three │
+│  planning +     │ │  episode render │ │  14 adaptive modes   │
+│  render + audio │ │  audio + video  │ │                      │
+└───────┬─────────┘ └───────┬─────────┘ └──────────┬───────────┘
+        │                   │                      │
+        └─────────┬─────────┘                      │
+                  ▼                                │
+┌──────────────────────────────────────┐           │
+│        MEDIA RUNTIME (shared)        │           │
+│  TtsRuntime  │  FrameRuntime         │           │
+│  VideoRuntime │ VoiceResolver        │           │
+│  MediaJobStore                       │           │
+└───────┬──────────────┬───────────────┘           │
+        │              │                           │
+        ▼              ▼                           │
 ┌────────────────────┐   ┌─────────────────────────┐
 │   GATEWAY (:8090)  │   │   EVENT BUS (:8085)     │
 │   Unified API      │   │   SSE pub/sub (A2A)     │
@@ -37,7 +53,7 @@ description: "How the pieces fit together"
              │
              ▼
 ┌──────────────────────────────────────────────────┐
-│  DATA POOL   │  REFINERY   │  HOUSES (x8)        │
+│  DATA POOL   │  REFINERY   │  HOUSES (x24)       │
 │  raw media   │  curated    │  domain workspaces   │
 │  embeddings  │  knowledge  │  independent repos   │
 └──────────────────────────────────────────────────┘
@@ -60,6 +76,9 @@ core-x-kbllr_0/
 │   ├── skills/              # 20 shared skill domains (meta, rag-query, mlx-chat, ...)
 │   ├── templates/           # Scaffolding for agents, flows, houses, skills
 │   ├── ui/                  # Unified adaptive interface (Vite + React + Three.js)
+│   ├── narrative_mcp/       # MCP server: screenplay narrative planning + rendering + audio
+│   ├── stories_mcp/         # MCP server: voice-blog / episode pipeline (audio + video)
+│   ├── media_runtime/       # Shared media layer (TTS, frames, video, voice resolver)
 │   └── docs/                # Architecture documentation
 │
 ├── corex-cli-v2/            # NEW: Rich TUI video analysis pipeline (Python, Typer, httpx)
@@ -67,15 +86,31 @@ core-x-kbllr_0/
 ├── mlx-services/            # MLX service runtime (start-all.sh, per-service dirs)
 │   └── var/                 # Runtime data
 │
-├── houses/                  # 8 domain workspaces (local, not tracked in git)
+├── houses/                  # 24 domain workspaces (local, not tracked in git)
+│   ├── avatar-labs/         # Digital humans, voice registry, TalkingHead
+│   ├── project-anja/        # Voice assistant (avatar + SAiD integration)
 │   ├── audio-lab/           # Audio experiments
-│   ├── city-council/        # Governance simulations
-│   ├── echopaths/           # Narrative exploration
 │   ├── gen-filmaker/        # Generative filmmaking
-│   ├── kbllr-kaleidoscopy-lab/
-│   ├── p5-gen-labs/         # p5.js generative art
-│   ├── uix-design-innovation-lab/
-│   └── visual-composition-lab/
+│   ├── emergence-lab/       # Creative AI workspace (shipped, Vercel)
+│   ├── smart-campus/        # IoT digital twin (shipped)
+│   ├── visual-composition-lab/  # 3D composition (shipped)
+│   ├── moonsyc/             # Music intelligence (shipped)
+│   ├── git-stars/           # Developer tools, repo analytics (shipped)
+│   ├── code-platformer-AI/  # Multiplayer game (WebGPU)
+│   ├── memory-labs/         # 3D geospatial
+│   ├── flash-ui-mlx/        # Design prototyping
+│   ├── label-forge/         # Design tooling
+│   ├── le-belle-epoch/      # Content publishing
+│   ├── htdi-project/        # Creative coding
+│   ├── flirtcopilot/        # Browser extension
+│   ├── echopaths/           # Narrative geospatial
+│   ├── city-council/        # Governance simulations
+│   ├── agent-avenue/        # Agent research
+│   ├── uix-design-innovation-lab/  # UI prototyping
+│   ├── Leagentdiary/        # Agent version control
+│   ├── gembooth/            # AI studio (scaffold)
+│   ├── kbllr-kaleidoscopy-lab/  # Portfolio (legacy)
+│   └── p5-gen-labs/         # p5.js generative art (legacy)
 │
 ├── model-zoo/               # Model registry, cards, contracts, metadata
 │   ├── registry.json        # 188 KB master registry
@@ -108,7 +143,7 @@ The root `.gitignore` uses a **deny-all / allow-list** pattern (`/*` ignores eve
 
 These directories exist locally but are never committed:
 
-- `houses/` — 8 domain workspaces; registry cards go in `core-x/registries/houses/`
+- `houses/` — 24 domain workspaces; registry cards go in `core-x/registries/houses/`
 - `data-pool/` — raw media, embeddings, processed outputs
 - `refinery/` — curated knowledge base
 - `mlx-services/` — MLX service runtime (start-all.sh, per-service dirs, model weights)
@@ -128,6 +163,8 @@ These directories exist locally but are never committed:
 | JSON schemas | `core-x/schemas/` | 70 schema files — ecosystem contract |
 | Flow definitions | `core-x/flows/` | YAML flow specs (anthology, avatar, goals, media, ops, training) |
 | Model zoo registry | `model-zoo/registry.json` | 188 KB master model index |
+| MCP server registry | `core-x/config/mcp-servers.json` | Narrative + Stories MCP tool/env config |
+| Video presets | `core-x/config/presets/video-ltx2.json` | LTX-2 pipeline presets |
 | House registry cards | `core-x/registries/houses/` | Per-house capability declarations |
 | Launcher logs | `.core-x-logs/` | Runtime logs (created by `launch-core-x.sh`) |
 | Root `.gitignore` | `.gitignore` | Deny-all + allow-list pattern |

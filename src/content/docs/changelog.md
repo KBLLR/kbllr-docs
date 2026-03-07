@@ -18,6 +18,10 @@ Recent shipped commits and why they matter:
 ### Recently Shipped Features (This Branch)
 
 - **Launcher home page** — app grid + embedded terminal + service health chips
+- **Canonical app activation** — `POST /api/apps/activate` orchestrates required service checks + model lifecycle on mode switch
+- **Launcher terminal operations** — structured event stream + service `start|stop|restart` controls
+- **Rich launcher cards** — per-app lane/service/default-model metadata with readiness hints
+- **`core-x-disk study` app card** — explicit disk-control-plane entry in launcher/router
 - **Headerless runtime shell** — floating glass chrome (topbar, nav rail, session HUD)
 - **`useDraggable` hook** — pointer-event drag with sessionStorage persistence, double-click reset
 - **Glass morphism** — `backdrop-filter: blur(12px)` on all runtime chrome elements

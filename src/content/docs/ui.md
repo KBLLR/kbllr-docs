@@ -29,7 +29,13 @@ npm run preview    # Vite preview of production build
 - UI talks to **event bus** (`:8085`) via SSE for real-time agent-to-agent events
 - UI talks to **observability API** (`:5201`) for service health monitoring
 - The runtime shell has floating glass chrome elements (topbar, nav rail, session HUD) that are all draggable
-- A launcher home screen provides app grid, embedded terminal, and service health chips
+- Launcher is now the canonical app activation surface:
+  - per-app requirements are defined in `core-x/lib/app-profiles.ts` (services + model lanes + defaults)
+  - app activation calls `POST /api/apps/activate` (ensure services + release previous + prepare current)
+  - launcher terminal controls `POST /api/services/start|stop|restart`
+  - launcher terminal streams structured events from `GET /api/logs/stream`
+- Launcher app cards are dense operational cards (tier, lanes, model defaults, service readiness, missing deps)
+- `core-x-disk study` is exposed as a first-class launcher app (offline mode, no MLX service dependency)
 
 ### Key UI Directories
 
@@ -42,6 +48,9 @@ core-x/ui/src/
 ├── launcher/    # Launcher home (LauncherHome, AppGrid, Terminal, ServiceChips)
 ├── runtime/     # Runtime shell (RuntimeShell, RuntimeTopBar, RuntimeNavRail, SessionHUD)
 └── styles/      # core.css + Tailwind config
+
+core-x/lib/
+└── app-profiles.ts  # canonical per-app activation config shared by UI + UI API
 ```
 
 ## Health Dashboard
