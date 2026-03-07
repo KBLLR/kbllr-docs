@@ -332,6 +332,25 @@ dialog::backdrop {
   background: color-mix(in srgb, var(--sl-color-gray-6) 40%, transparent);
 }
 
+/* ── Sidebar group toggle — match dark/light theme ────────────── */
+.toggle.astro-doynk5tl {
+  background: color-mix(in srgb, var(--sl-color-gray-6) 50%, transparent) !important;
+  border-color: var(--sl-color-hairline) !important;
+}
+
+.dropdown.astro-doynk5tl {
+  background: var(--sl-color-bg) !important;
+  border-color: var(--sl-color-hairline) !important;
+}
+
+:root[data-theme="light"] .toggle.astro-doynk5tl {
+  background: color-mix(in srgb, var(--sl-color-gray-1) 60%, transparent) !important;
+}
+
+:root[data-theme="light"] .dropdown.astro-doynk5tl {
+  background: var(--sl-color-bg) !important;
+}
+
 /* ── Tables — clean museum style ───────────────────────────────── */
 .sl-markdown-content table {
   border-collapse: collapse;
