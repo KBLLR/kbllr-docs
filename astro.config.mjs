@@ -70,6 +70,13 @@ export default defineConfig({
             content: "kbllr-docs docgen",
           },
         },
+        {
+          tag: "script",
+          attrs: {
+            src: "/resize-columns.js",
+            defer: true,
+          },
+        },
       ],
     }),
   ],

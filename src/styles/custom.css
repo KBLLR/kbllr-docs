@@ -1,21 +1,364 @@
-/* Core-X docs theme overrides */
+/* ═══════════════════════════════════════════════════════════════════
+   Core-X / Museum merged theme for Starlight docs
+   Fonts: Space Grotesk (display) + Inter (body) + Fira Code (mono)
+   Palette: Museum warm neutrals + Core-X frosted glass + accent blue
+   ═══════════════════════════════════════════════════════════════════ */
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&display=swap");
+
+/* ── Design Tokens ─────────────────────────────────────────────── */
 :root {
+  /* Accent palette */
   --sl-color-accent-low: #1a1a2e;
-  --sl-color-accent: #6c63ff;
-  --sl-color-accent-high: #a29bfe;
-  --sl-font-system-mono: "Berkeley Mono", "JetBrains Mono", ui-monospace,
-    monospace;
+  --sl-color-accent: #1e6bff;
+  --sl-color-accent-high: #6c9eff;
+
+  /* Backgrounds — museum warm off-white */
+  --sl-color-bg: #f6f6f3;
+  --sl-color-bg-sidebar: #f1f1ee;
+  --sl-color-bg-nav: color-mix(in srgb, #f6f6f3 88%, transparent);
+
+  /* Text — Core-X dark brown */
+  --sl-color-text: #2d2824;
+  --sl-color-text-accent: #1e6bff;
+  --sl-color-white: #0e0f10;
+
+  /* Gray scale — warm tinted */
+  --sl-color-gray-1: #e8e8e5;
+  --sl-color-gray-2: #c4c4c0;
+  --sl-color-gray-3: #8a8a86;
+  --sl-color-gray-4: #6b6560;
+  --sl-color-gray-5: #3d3a36;
+  --sl-color-gray-6: #2a2725;
+  --sl-color-black: #0e0f10;
+  --sl-color-hairline: rgba(0, 0, 0, 0.08);
+
+  /* Typography */
+  --__sl-font: "Inter", system-ui, sans-serif;
+  --__sl-font-mono: "Fira Code", "SF Mono", ui-monospace, monospace;
+  --sl-font-system-mono: "Fira Code", "SF Mono", ui-monospace, monospace;
+
+  /* Status (Core-X) */
+  --cx-status-ok: #3d7a45;
+  --cx-status-warn: #8a7420;
+  --cx-status-error: #8a3030;
+
+  /* Motion (Museum) */
+  --cx-duration-fast: 120ms;
+  --cx-duration-base: 200ms;
+  --cx-duration-slow: 320ms;
+  --cx-ease: cubic-bezier(0.2, 0, 0.2, 1);
+  --cx-ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* Layout */
+  --sl-sidebar-width: 17rem;
+  --sl-content-width: 50rem;
+  --cx-resize-handle: 5px;
 }
 
-/* Generated page badge */
+/* ── Dark mode overrides ───────────────────────────────────────── */
+:root[data-theme="dark"] {
+  --sl-color-bg: #151413;
+  --sl-color-bg-sidebar: #1a1917;
+  --sl-color-bg-nav: color-mix(in srgb, #151413 88%, transparent);
+  --sl-color-text: #e8e8e5;
+  --sl-color-white: #f6f6f3;
+  --sl-color-gray-1: #2a2725;
+  --sl-color-gray-2: #3d3a36;
+  --sl-color-gray-3: #6b6560;
+  --sl-color-gray-4: #8a8a86;
+  --sl-color-gray-5: #c4c4c0;
+  --sl-color-gray-6: #e8e8e5;
+  --sl-color-black: #f6f6f3;
+  --sl-color-hairline: rgba(255, 255, 255, 0.08);
+  --sl-color-accent-high: #8fb6ff;
+}
+
+/* ── Typography — Space Grotesk headings ───────────────────────── */
+h1, h2, h3, h4, h5, h6,
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content h4 {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.sl-markdown-content h1 {
+  font-weight: 700;
+}
+
+.sl-markdown-content h2 {
+  font-weight: 600;
+  padding-block-end: 0.3em;
+  border-bottom: 1px dashed var(--sl-color-hairline);
+}
+
+.sl-markdown-content h3 {
+  font-weight: 600;
+}
+
+/* ── Global background — subtle grid overlay (Core-X) ──────────── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent, transparent 99px,
+      rgba(154, 154, 154, 0.06) 99px, rgba(154, 154, 154, 0.06) 100px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent, transparent 99px,
+      rgba(154, 154, 154, 0.06) 99px, rgba(154, 154, 154, 0.06) 100px
+    );
+}
+
+/* Subtle radial gradient wash (Museum) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(30, 107, 255, 0.04) 0, transparent 40%),
+    radial-gradient(circle at 85% 5%, rgba(138, 116, 32, 0.03) 0, transparent 30%);
+}
+
+/* ── Navigation — frosted glass (Core-X + Museum) ──────────────── */
+header.header,
+nav.sidebar {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+header.header {
+  background: var(--sl-color-bg-nav) !important;
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+/* ── Sidebar — museum surface ──────────────────────────────────── */
+nav.sidebar {
+  background: color-mix(in srgb, var(--sl-color-bg-sidebar) 92%, transparent) !important;
+  border-right: 1px solid var(--sl-color-hairline);
+}
+
+/* Sidebar group headings */
+.sidebar-content .top-level > li > details > summary,
+.sidebar-content .top-level > li > a {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sl-color-gray-3);
+}
+
+/* Active sidebar link */
+nav.sidebar a[aria-current="page"] {
+  background: color-mix(in srgb, var(--sl-color-accent) 12%, transparent);
+  border-left: 2px solid var(--sl-color-accent);
+  font-weight: 600;
+}
+
+/* ── Inline code — frosted pill ────────────────────────────────── */
+.sl-markdown-content :not(pre) > code {
+  background: color-mix(in srgb, var(--sl-color-gray-1) 60%, transparent);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 4px;
+  padding: 0.15em 0.4em;
+  font-size: 0.88em;
+}
+
+/* ── Code blocks — dashed border (Core-X) ──────────────────────── */
+.sl-markdown-content pre {
+  border: 1px dashed color-mix(in srgb, var(--sl-color-gray-3) 40%, transparent);
+  border-radius: 6px;
+}
+
+/* ── Tables — clean museum style ───────────────────────────────── */
+.sl-markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9em;
+}
+
+.sl-markdown-content th {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.8em;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--sl-color-gray-3);
+  border-bottom: 2px solid var(--sl-color-hairline);
+}
+
+.sl-markdown-content td {
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+/* ── Asides / callouts — museum glass ──────────────────────────── */
+.starlight-aside {
+  backdrop-filter: blur(6px);
+  border-radius: 8px;
+  border-left-width: 3px;
+}
+
+/* ── Links ──────────────────────────────────────────────────────── */
+.sl-markdown-content a {
+  text-decoration-color: color-mix(in srgb, var(--sl-color-accent) 40%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--cx-duration-fast) var(--cx-ease);
+}
+
+.sl-markdown-content a:hover {
+  text-decoration-color: var(--sl-color-accent);
+}
+
+/* ── Generated page badge ──────────────────────────────────────── */
 .generated-badge {
   display: inline-block;
-  font-size: 0.75rem;
-  padding: 0.15em 0.5em;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2em 0.6em;
   border-radius: 4px;
-  background: var(--sl-color-accent-low);
-  color: var(--sl-color-accent-high);
-  border: 1px solid var(--sl-color-accent);
+  background: color-mix(in srgb, var(--sl-color-accent) 12%, transparent);
+  color: var(--sl-color-accent);
+  border: 1px dashed color-mix(in srgb, var(--sl-color-accent) 30%, transparent);
   margin-left: 0.5em;
   vertical-align: middle;
+}
+
+/* ── Draggable Resizable Sidebar ───────────────────────────────── */
+
+/* The resize handle inserted by JS between sidebar and content */
+.cx-resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--cx-resize-handle);
+  cursor: col-resize;
+  z-index: 20;
+  background: transparent;
+  transition: background var(--cx-duration-fast) var(--cx-ease);
+  /* Positioned at the right edge of the sidebar */
+  left: var(--sl-sidebar-width);
+}
+
+.cx-resize-handle:hover,
+.cx-resize-handle.cx-dragging {
+  background: color-mix(in srgb, var(--sl-color-accent) 25%, transparent);
+}
+
+.cx-resize-handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3px;
+  height: 32px;
+  border-radius: 2px;
+  background: var(--sl-color-gray-2);
+  opacity: 0;
+  transition: opacity var(--cx-duration-fast) var(--cx-ease);
+}
+
+.cx-resize-handle:hover::after,
+.cx-resize-handle.cx-dragging::after {
+  opacity: 1;
+}
+
+/* When dragging, prevent text selection globally */
+body.cx-resizing {
+  user-select: none;
+  cursor: col-resize;
+}
+
+/* ── Right sidebar (TOC) — also resizable ──────────────────────── */
+.cx-resize-handle-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--cx-resize-handle);
+  cursor: col-resize;
+  z-index: 20;
+  background: transparent;
+  transition: background var(--cx-duration-fast) var(--cx-ease);
+}
+
+.cx-resize-handle-right:hover,
+.cx-resize-handle-right.cx-dragging {
+  background: color-mix(in srgb, var(--sl-color-accent) 25%, transparent);
+}
+
+.cx-resize-handle-right::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3px;
+  height: 32px;
+  border-radius: 2px;
+  background: var(--sl-color-gray-2);
+  opacity: 0;
+  transition: opacity var(--cx-duration-fast) var(--cx-ease);
+}
+
+.cx-resize-handle-right:hover::after,
+.cx-resize-handle-right.cx-dragging::after {
+  opacity: 1;
+}
+
+/* ── Responsive — hide resize handles on mobile ────────────────── */
+@media (max-width: 72rem) {
+  .cx-resize-handle,
+  .cx-resize-handle-right {
+    display: none;
+  }
+}
+
+/* ── Smooth page transitions ───────────────────────────────────── */
+.sl-markdown-content {
+  animation: cx-fade-in var(--cx-duration-slow) var(--cx-ease-out);
+}
+
+@keyframes cx-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Scrollbar styling ─────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sl-color-gray-2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sl-color-gray-3);
 }
