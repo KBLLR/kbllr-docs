@@ -15,7 +15,11 @@ jobs:
       - name: Checkout docs repo
         uses: actions/checkout@v4
 
+      # Docgen steps require GH_PAT to access private core-x repo.
+      # When the secret isn't set, CI skips docgen and just builds
+      # whatever is already committed.
       - name: Checkout Core-X (for docgen sources)
+        if: ${{ secrets.GH_PAT != '' }}
         uses: actions/checkout@v4
         with:
           repository: KBLLR/core-x
@@ -32,11 +36,13 @@ jobs:
         run: npm ci
 
       - name: Run docgen
+        if: ${{ secrets.GH_PAT != '' }}
         run: npm run docgen
         env:
           COREX_ROOT: ${{ github.workspace }}/_corex
 
       - name: Check for uncommitted generated changes
+        if: ${{ secrets.GH_PAT != '' }}
         run: |
           git diff --exit-code src/content/docs/ || {
             echo "::error::Generated docs are out of date. Run 'npm run docgen' and commit the results."
