@@ -176,10 +176,160 @@ nav.sidebar a[aria-current="page"] {
   font-size: 0.88em;
 }
 
-/* ── Code blocks — dashed border (Core-X) ──────────────────────── */
-.sl-markdown-content pre {
-  border: 1px dashed color-mix(in srgb, var(--sl-color-gray-3) 40%, transparent);
+/* ── Code blocks — Expressive Code museum overrides ───────────── */
+
+/* Border radius + dashed border + warm backgrounds */
+.expressive-code,
+.expressive-code .frame {
+  --ec-brdRad: 6px;
+}
+
+/* Dark mode — warm dark code bg (tripled class for specificity over EC) */
+.expressive-code.expressive-code.expressive-code {
+  --ec-codeBg: #1c1b19;
+  --ec-codeFg: #e0ddd8;
+  --ec-brdCol: color-mix(in srgb, var(--sl-color-gray-3) 30%, transparent);
+  --ec-frm-edBg: #1c1b19;
+  --ec-frm-trmBg: #1c1b19;
+  --ec-frm-trmTtbBg: #222120;
+  --ec-frm-edTabBarBg: #222120;
+  --ec-frm-edActTabBg: #1c1b19;
+}
+
+/* Light mode — warm off-white code bg */
+:root[data-theme="light"] .expressive-code.expressive-code.expressive-code {
+  --ec-codeBg: #eeeee9;
+  --ec-codeFg: #2d2824;
+  --ec-brdCol: color-mix(in srgb, var(--sl-color-gray-3) 40%, transparent);
+  --ec-frm-edBg: #eeeee9;
+  --ec-frm-trmBg: #eeeee9;
+  --ec-frm-trmTtbBg: #e6e6e1;
+  --ec-frm-edTabBarBg: #e6e6e1;
+  --ec-frm-edActTabBg: #eeeee9;
+}
+
+/* Auto-detect light mode via media query (when no data-theme is set) */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .expressive-code.expressive-code.expressive-code {
+    --ec-codeBg: #eeeee9;
+    --ec-codeFg: #2d2824;
+    --ec-brdCol: color-mix(in srgb, var(--sl-color-gray-3) 40%, transparent);
+    --ec-frm-edBg: #eeeee9;
+    --ec-frm-trmBg: #eeeee9;
+    --ec-frm-trmTtbBg: #e6e6e1;
+    --ec-frm-edTabBarBg: #e6e6e1;
+    --ec-frm-edActTabBg: #eeeee9;
+  }
+}
+
+/* Dashed border override on the pre element */
+.expressive-code pre {
+  border-style: dashed !important;
+}
+
+/* Terminal header — dashed border bottom */
+.expressive-code .frame.is-terminal .header {
+  border-style: dashed !important;
+}
+
+.expressive-code .frame.is-terminal .header::after {
+  border-bottom-style: dashed;
+}
+
+/* Editor tab bar — dashed bottom border */
+.expressive-code .frame.has-title:not(.is-terminal) .header::before {
+  border-style: dashed;
+}
+
+/* Code line height for readability */
+.expressive-code pre > code {
+  line-height: 1.75;
+  font-variant-ligatures: none;
+}
+
+/* Copy button — refined hover behavior */
+.expressive-code .copy button {
+  border-radius: 4px;
+}
+
+/* ── Search trigger button — museum style ────────────────────────── */
+site-search button[data-open-modal] {
+  background: color-mix(in srgb, var(--sl-color-gray-1) 50%, transparent) !important;
+  border: 1px solid var(--sl-color-hairline) !important;
+  border-radius: 6px !important;
+  backdrop-filter: blur(4px);
+  transition: border-color var(--cx-duration-fast) var(--cx-ease),
+              background var(--cx-duration-fast) var(--cx-ease);
+}
+
+site-search button[data-open-modal]:hover {
+  border-color: color-mix(in srgb, var(--sl-color-accent) 40%, transparent) !important;
+  background: color-mix(in srgb, var(--sl-color-gray-1) 70%, transparent) !important;
+}
+
+:root[data-theme="dark"] site-search button[data-open-modal] {
+  background: color-mix(in srgb, var(--sl-color-gray-6) 30%, transparent) !important;
+  border-color: var(--sl-color-hairline) !important;
+}
+
+:root[data-theme="dark"] site-search button[data-open-modal]:hover {
+  border-color: color-mix(in srgb, var(--sl-color-accent) 40%, transparent) !important;
+  background: color-mix(in srgb, var(--sl-color-gray-6) 50%, transparent) !important;
+}
+
+/* ── Search modal — frosted glass panel ──────────────────────────── */
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+#starlight__search {
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 6px;
+}
+
+#starlight__search .pagefind-ui__search-input {
+  font-family: var(--__sl-font) !important;
+  font-size: 1rem !important;
+  border-radius: 6px !important;
+}
+
+#starlight__search .pagefind-ui__search-clear {
+  border-radius: 0 6px 6px 0 !important;
+}
+
+/* Search result cards */
+#starlight__search .pagefind-ui__result {
   border-radius: 6px;
+}
+
+/* ── Generic input / form styling — museum clean ────────────────── */
+.sl-markdown-content input,
+.sl-markdown-content textarea,
+.sl-markdown-content select {
+  font-family: var(--__sl-font);
+  font-size: 0.9em;
+  color: var(--sl-color-text);
+  background: color-mix(in srgb, var(--sl-color-gray-1) 40%, transparent);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 4px;
+  padding: 0.4em 0.6em;
+  transition: border-color var(--cx-duration-fast) var(--cx-ease),
+              box-shadow var(--cx-duration-fast) var(--cx-ease);
+}
+
+.sl-markdown-content input:focus,
+.sl-markdown-content textarea:focus,
+.sl-markdown-content select:focus {
+  outline: none;
+  border-color: var(--sl-color-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--sl-color-accent) 15%, transparent);
+}
+
+:root[data-theme="dark"] .sl-markdown-content input,
+:root[data-theme="dark"] .sl-markdown-content textarea,
+:root[data-theme="dark"] .sl-markdown-content select {
+  background: color-mix(in srgb, var(--sl-color-gray-6) 40%, transparent);
 }
 
 /* ── Tables — clean museum style ───────────────────────────────── */
